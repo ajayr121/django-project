@@ -1,0 +1,40 @@
+ <!-- <h2>Profile Details</h2>
+{% if message %}
+    <p style="color: rgba(23, 216, 23, 0.848);">{{ message|safe }}</p>
+{% else %}
+    <p>No details submitted yet.</p>
+{% endif %}
+<a href="{% url 'home' %}">Back to Home</a> -->
+
+
+
+<!-- <h2>Profile Details</h2>
+
+{% if message %}
+    <p style="color: green;">{{ message|safe }}</p>
+{% else %}
+    <p>No details submitted yet.</p>
+{% endif %}
+
+<a href="{% url 'home' %}">Back to Home</a> -->
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+</head>
+<body>
+    <h2>Profile Details</h2>
+
+    {% if dob and aadhar %}
+        <p>DOB: {{ dob }}</p>
+        <p>AADHAR: {{ aadhar }}</p>
+    {% else %}
+        <p>No details found. Please add more details.</p>
+    {% endif %}
+
+    <a href="{% url 'home' %}">Back to Home</a>
+</body>
+</html>

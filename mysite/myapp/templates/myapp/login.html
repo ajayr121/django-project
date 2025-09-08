@@ -1,0 +1,30 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <style>
+         
+        .error-msg { color: red; }
+        .success-msg { color: green; }
+    </style>
+</head>
+<body>
+    <h2>Login</h2>
+     
+    {% if messages %}
+        {% for message in messages %}
+            <p class="{% if message.tags == 'error' %}error-msg{% else %}success-msg{% endif %}">
+                {{ message }}
+            </p>
+        {% endfor %}
+    {% endif %}
+     
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Login</button>
+    </form>
+     
+    <a href="{% url 'register' %}">Register</a>
+</body>
+</html>
